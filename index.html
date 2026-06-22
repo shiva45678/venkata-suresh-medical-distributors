@@ -1,1 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venkata Suresh Medical Distributors | Trusted Medicine Distributor Since 1998</title>
+  <meta name="description" content="Venkata Suresh Medical Distributors, established in 1998, is a trusted distributor of genuine quality medicines and wholesale cough syrups across India." />
+  <style>
+    /* Light Mode Variables */
+    :root {
+      --primary: #0f7c80;
+      --primary-dark: #075d61;
+      --secondary: #e8f8f7;
+      --accent: #f3b33d;
+      --text: #21313c;
+      --muted: #647783;
+      --white: #ffffff;
+      --light: #f7fbfb;
+      --shadow: 0 18px 45px rgba(11, 92, 96, 0.14);
+      --radius: 22px;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --title-color: #12343b;
+      --card-border: rgba(15, 124, 128, 0.09);
+      --input-bg: #fbfefe;
+      --input-border: rgba(15, 124, 128, 0.16);
+      --card-bg: #ffffff;
+      --hero-bg: radial-gradient(circle at top right, rgba(48, 182, 179, 0.22), transparent 32%), linear-gradient(180deg, #f1fbfa 0%, #ffffff 72%);
+      --products-bg: linear-gradient(180deg, #f7fbfb 0%, #ffffff 100%);
+    }
 
+    /* Auto Dark Mode Variables */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #149a9e;
+        --primary-dark: #1cb5ba;
+        --secondary: #132e31;
+        --accent: #f4be5c;
+        --text: #e2f0f1;
+        --muted: #8ca3b0;
+        --white: #0b1416;
+        --light: #101c1f;
+        --shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+        --header-bg: rgba(11, 20, 22, 0.92);
+        --title-color: #ffffff;
+        --card-border: rgba(20, 154, 158, 0.2);
+        --input-bg: #152528;
+        --input-border: rgba(20, 154, 158, 0.3);
+        --card-bg: #111f22;
+        --hero-bg: radial-gradient(circle at top right, rgba(20, 154, 158, 0.15), transparent 40%), linear-gradient(180deg, #0e2225 0%, #0b1416 100%);
+        --products-bg: linear-gradient(180deg, #101c1f 0%, #0b1416 100%);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Smooth transition for theme switches */
+    body, header, .feature-card, .product-item, .why-card, .contact-info, .contact-form, input, textarea, select, .map-container {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(15, 124, 128, 0.08);
+    }
+
+    .navbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.4px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #30b6b3);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      box-shadow: 0 10px 22px rgba(15, 124, 128, 0.22);
+      flex: 0 0 auto;
+    }
+
+    .brand-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .brand span {
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 12px 24px rgba(15, 124, 128, 0.24);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--input-border);
+      color: var(--primary);
+      background: var(--card-bg);
+    }
+
+    .btn-outline:hover {
+      background: var(--secondary);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--hero-bg);
+      padding: 92px 0 70px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(15, 124, 128, 0.06);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      left: -100px;
+      top: 100px;
+    }
+
+    .hero::after {
+      width: 180px;
+      height: 180px;
+      right: 8%;
+      bottom: 20px;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 124, 128, 0.1);
+      color: var(--primary-dark);
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      color: var(--title-color);
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    .trust-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(5px);
+    }
+
+    .trust-card strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .trust-card span {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .medical-card {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--card-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .medical-card::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(243, 179, 61, 0.14);
+      right: -60px;
+      top: -60px;
+    }
+
+    .illustration {
+      min-height: 330px;
+      border-radius: 26px;
+      background:
+        linear-gradient(135deg, rgba(15, 124, 128, 0.92), rgba(48, 182, 179, 0.86)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.18) 0 2px, transparent 2px 18px);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .illustration svg {
+      width: min(78%, 390px);
+      height: auto;
+      filter: drop-shadow(0 20px 35px rgba(0,0,0,0.16));
+    }
+
+    .floating-note {
+      position: absolute;
+      left: 12px;
+      bottom: 18px;
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 30px rgba(4, 53, 56, 0.16);
+      color: var(--text);
+      max-width: 250px;
+    }
+
+    .floating-note strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+
+    .floating-note small {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 46px;
+    }
+
+    .section-title .label {
+      color: var(--primary);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h2 {
+      font-size: clamp(24px, 4vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+      color: var(--title-color);
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--light);
+      border: 1px solid var(--card-border);
+      padding: 28px;
+      border-radius: var(--radius);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      background: var(--secondary);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .icon-box svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    .feature-card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+      color: var(--title-color);
+    }
+
+    .feature-card p {
+      color: var(--muted);
+    }
+
+    .products {
+      background: var(--products-bg);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .highlight-card {
+      padding: 34px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: var(--white);
+      min-height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .highlight-card::after {
+      content: "+";
+      position: absolute;
+      right: 28px;
+      top: 8px;
+      font-size: 130px;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(255,255,255,0.12);
+    }
+
+    .highlight-card h3 {
+      font-size: 30px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .highlight-card p {
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 22px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+      margin-top: 20px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: rgba(255,255,255,0.92);
+      font-weight: 600;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      width: 24px;
+      height: 24px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.16);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 14px;
+      margin-top: 1px;
+    }
+
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-item {
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 28px rgba(11, 92, 96, 0.07);
+    }
+
+    .product-item h4 {
+      color: var(--title-color);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .product-item p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .why-card {
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: 24px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+    }
+
+    .why-card .number {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--secondary);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .why-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--title-color);
+    }
+
+    .why-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta {
+      background: #103a42;
+      color: var(--white);
+      padding: 70px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 25%, rgba(243,179,61,0.2), transparent 26%),
+        radial-gradient(circle at 88% 70%, rgba(48,182,179,0.22), transparent 30%);
+      pointer-events: none;
+    }
+
+    .cta-content {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .cta h2 {
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .cta p {
+      color: rgba(255,255,255,0.78);
+      max-width: 690px;
+      font-size: 17px;
+    }
+
+    .contact {
+      background: var(--light);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-info,
+    .contact-form {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 30px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 28px rgba(11, 92, 96, 0.07);
+    }
+
+    .contact-info h3,
+    .contact-form h3 {
+      font-size: 24px;
+      margin-bottom: 16px;
+      color: var(--title-color);
+    }
+
+    .info-item {
+      display: flex;
+      gap: 13px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .info-item:last-child {
+      border-bottom: 0;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--title-color);
+    }
+
+    .info-item span {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .info-item .directions-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .info-item .directions-btn:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .mini-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: var(--secondary);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      font-weight: 800;
+    }
+
+    /* Embedded Google Map Style */
+    .map-container {
+      margin-top: 22px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      height: 220px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid var(--input-border);
+      border-radius: 14px;
+      font: inherit;
+      color: var(--text);
+      background: var(--input-bg);
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 124, 128, 0.09);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    footer {
+      background: #0c2e35;
+      color: rgba(255,255,255,0.78);
+      padding: 26px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .footer-brand {
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    @media (max-width: 920px) {
+      nav {
+        display: none;
+      }
+
+      .hero-grid,
+      .products-grid,
+      .contact-grid,
+      .cta-content {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-content {
+        text-align: center;
+      }
+
+      .cta .btn {
+        justify-self: center;
+      }
+
+      .about-grid,
+      .why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .navbar {
+        height: 70px;
+      }
+
+      .hero {
+        padding: 60px 0 48px;
+      }
+
+      .trust-row,
+      .about-grid,
+      .product-list,
+      .why-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .medical-card {
+        padding: 16px;
+        border-radius: 24px;
+      }
+
+      .illustration {
+        min-height: 280px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+    }
+
+    /* Target specific extra small devices for perfect mobile fit */
+    @media (max-width: 480px) {
+      .navbar {
+        gap: 12px;
+      }
+      .brand span {
+        font-size: 13px;
+      }
+      .brand-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+      }
+      .brand-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+      .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+      .trust-card {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="#" class="brand" aria-label="Venkata Suresh Medical Distributors home">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M29 10h6v44h-6V10Z" fill="currentColor"/>
+            <path d="M10 29h44v6H10v-6Z" fill="currentColor"/>
+            <rect x="14" y="14" width="36" height="36" rx="12" stroke="currentColor" stroke-width="5" opacity=".55"/>
+          </svg>
+        </div>
+        <span>Venkata Suresh<br>Medical Distributors</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <!-- Launches WhatsApp Chat -->
+      <a href="https://wa.me/919849813642?text=Hello!%20I%20am%20interested%20in%20getting%20a%20quote%20for%20wholesale%20medicines." class="btn btn-primary" target="_blank" rel="noopener">Get Quote</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Established in 1998</div>
+          <h1>Trusted wholesale distributor of genuine medicines across India.</h1>
+          <p>
+            Venkata Suresh Medical Distributors is one of the primary distributors of all kinds of medicines, continuously improving the supply of genuine, trusted and quality healthcare products.
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">Explore Products</a>
+            <!-- Launches WhatsApp Chat -->
+            <a href="https://wa.me/919849813642?text=Hello!%20I%20would%20like%20to%20connect%20with%20your%20sales%20team%20about%20your%20medicine%20distribution." class="btn btn-outline" target="_blank" rel="noopener">Contact Sales</a>
+          </div>
+          <div class="trust-row" aria-label="Company highlights">
+            <div class="trust-card">
+              <strong>25+</strong>
+              <span>Years of experience</span>
+            </div>
+            <div class="trust-card">
+              <strong>India</strong>
+              <span>Wide market reach</span>
+            </div>
+            <div class="trust-card">
+              <strong>Quality</strong>
+              <span>Genuine medicines</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="medical-card">
+            <div class="illustration">
+              <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Medical distribution illustration">
+                <rect x="86" y="105" width="232" height="178" rx="24" fill="#fff" opacity=".98"/>
+                <rect x="116" y="136" width="172" height="22" rx="11" fill="#dff6f4"/>
+                <rect x="116" y="176" width="126" height="18" rx="9" fill="#f3b33d" opacity=".85"/>
+                <rect x="116" y="210" width="152" height="18" rx="9" fill="#dff6f4"/>
+                <rect x="145" y="238" width="85" height="15" rx="7.5" fill="#0f7c80" opacity=".25"/>
+                <path d="M202 60c24 0 44 20 44 44h-88c0-24 20-44 44-44Z" fill="#fff" opacity=".86"/>
+                <rect x="338" y="142" width="98" height="142" rx="24" fill="#fff" opacity=".95"/>
+                <rect x="363" y="169" width="48" height="22" rx="11" fill="#0f7c80" opacity=".22"/>
+                <path d="M387 206v48M363 230h48" stroke="#0f7c80" stroke-width="14" stroke-linecap="round"/>
+                <rect x="56" y="292" width="402" height="30" rx="15" fill="#fff" opacity=".35"/>
+                <circle cx="381" cy="86" r="34" fill="#f3b33d" opacity=".9"/>
+                <path d="M381 70v32M365 86h32" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+              </svg>
+              <div class="floating-note">
+                <strong>Wholesale supply</strong>
+                <small>Cough syrups, medicines and healthcare products</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <div class="section-title">
+          <span class="label">About Us</span>
+          <h2>Reliable medicine distribution backed by decades of service.</h2>
+          <p>
+            Since 1998, we have focused on supplying genuine and trusted quality medicines to customers with consistency, care and professional service.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Genuine Products</h3>
+            <p>We prioritize trusted and authentic medicines sourced through dependable supply channels.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18"/><path d="M6 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><rect x="4" y="7" width="16" height="14" rx="2"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+            </div>
+            <h3>Wide Medicine Range</h3>
+            <p>Distribution support for all kinds of medicines and selected healthcare product categories.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/><path d="M12 3v18"/><path d="M19 5 5 19"/><path d="m5 5 14 14"/></svg>
+            </div>
+            <h3>All India Market</h3>
+            <p>We can majorly market and supply products across India with a focus on timely service.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <div class="container">
+        <div class="section-title">
+          <span class="label">Our Products</span>
+          <h2>Wholesale medicines and cough syrup distribution.</h2>
+          <p>
+            We offer a wide variety of cough syrups in wholesale along with multiple medicine categories for business buyers, pharmacies and healthcare suppliers.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <div class="highlight-card">
+            <h3>Wholesale Cough Syrups</h3>
+            <p>
+              Our cough syrups are based on well-balanced and carefully prepared formulations, tested on defined parameters for quality and reliability.
+            </p>
+            <ul class="check-list">
+              <li>Quick relief support from constant cough</li>
+              <li>Prepared using balanced formulations</li>
+              <li>Quality-tested before supply</li>
+              <li>Suitable for wholesale distribution</li>
+            </ul>
+          </div>
+
+          <div class="product-list">
+            <article class="product-item">
+              <h4>General Medicines</h4>
+              <p>Reliable supply of commonly required medicines for healthcare businesses.</p>
+            </article>
+            <article class="product-item">
+              <h4>Cough & Cold Range</h4>
+              <p>Wholesale cough syrups and related products from trusted quality lines.</p>
+            </article>
+            <article class="product-item">
+              <h4>Pharmacy Supply</h4>
+              <p>Bulk distribution support for pharmacies, retailers and medical stores.</p>
+            </article>
+            <article class="product-item">
+              <h4>Healthcare Products</h4>
+              <p>Selected healthcare essentials supplied with professional service and care.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <div class="section-title">
+          <span class="label">Why Choose Us</span>
+          <h2>A distribution partner you can depend on.</h2>
+          <p>Our continuous improvement approach helps us serve customers with quality, consistency and trust.</p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="number">01</div>
+            <h3>Since 1998</h3>
+            <p>Long-standing industry presence and distribution experience.</p>
+          </div>
+          <div class="why-card">
+            <div class="number">02</div>
+            <h3>Trusted Quality</h3>
+            <p>Focus on genuine medicines and reliable healthcare products.</p>
+          </div>
+          <div class="why-card">
+            <div class="number">03</div>
+            <h3>Bulk Supply</h3>
+            <p>Wholesale-ready supply for business and trade requirements.</p>
+          </div>
+          <div class="why-card">
+            <div class="number">04</div>
+            <h3>India Reach</h3>
+            <p>Capability to market and supply products across India.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-content">
+        <div>
+          <h2>Need a trusted medicine distribution partner?</h2>
+          <p>
+            Connect with Venkata Suresh Medical Distributors for wholesale medicine and cough syrup requirements.
+          </p>
+        </div>
+        <!-- Launches WhatsApp Chat -->
+        <a href="https://wa.me/919849813642?text=Hello!%20I%20would%20like%20to%20request%20an%20enquiry%20for%20wholesale%20medicines." class="btn btn-primary" target="_blank" rel="noopener">Request Enquiry</a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <div class="section-title">
+          <span class="label">Contact Us</span>
+          <h2>Send your wholesale enquiry.</h2>
+          <p>Share your requirement and our team will get back to you with product availability and distribution details.</p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="contact-info">
+            <h3>Business Information</h3>
+            <div class="info-item">
+              <div class="mini-icon">🏢</div>
+              <div>
+                <strong>Company</strong>
+                <span>Venkata Suresh Medical Distributors</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="mini-icon">📅</div>
+              <div>
+                <strong>Established</strong>
+                <span>1998</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="mini-icon">📦</div>
+              <div>
+                <strong>Specialization</strong>
+                <span>Medicines and wholesale cough syrups</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="mini-icon">🇮🇳</div>
+              <div>
+                <strong>Market</strong>
+                <span>All over India</span>
+              </div>
+            </div>
+            <!-- Google Business Profile Link -->
+            <div class="info-item">
+              <div class="mini-icon">📍</div>
+              <div>
+                <strong>Directions</strong>
+                <span>Google Business Profile</span>
+                <a href="https://maps.app.goo.gl/QGW3qXQ35UnPNsf26" target="_blank" rel="noopener" class="directions-btn">
+                  Get Directions ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Real Embedded Interactive Google Map -->
+            <div class="map-container" aria-label="Interactive map showing business location">
+              <iframe 
+                src="https://maps.google.com/maps?q=16.51594797354243,80.61120262206633&z=15&output=embed" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <a href="https://maps.app.goo.gl/QGW3qXQ35UnPNsf26" target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%; margin-top: 14px; display: inline-flex; justify-content: center; gap: 8px;">
+              📍 Open Google Maps Directions
+            </a>
+          </aside>
+
+          <div class="contact-form">
+            <h3>Enquiry Form</h3>
+            <!-- Captures and forwards input to WhatsApp via Javascript -->
+            <form id="enquiryForm">
+              <div class="form-row">
+                <input type="text" name="name" placeholder="Your Name" required />
+                <input type="tel" name="phone" placeholder="Phone Number" required />
+              </div>
+              <div class="form-row">
+                <input type="email" name="email" placeholder="Email Address (Optional)" />
+                <select name="requirement" required>
+                  <option value="">Select Requirement</option>
+                  <option>Wholesale Cough Syrups</option>
+                  <option>General Medicines</option>
+                  <option>Pharmacy Supply</option>
+                  <option>Other Healthcare Products</option>
+                </select>
+              </div>
+              <textarea name="message" placeholder="Tell us about your quantity, location and product requirement"></textarea>
+              <button type="submit" class="btn btn-primary">Submit Enquiry via WhatsApp</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 <span class="footer-brand">Venkata Suresh Medical Distributors</span>. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Handles contact form submit and redirects directly to WhatsApp with pre-filled message format
+    document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = this.elements['name'].value;
+      const phone = this.elements['phone'].value;
+      const email = this.elements['email'].value || 'Not provided';
+      const requirement = this.elements['requirement'].value;
+      const message = this.elements['message'].value || 'No additional message';
+
+      // WhatsApp Message Formatting
+      const waText = `*New Wholesale Enquiry*\n\n` +
+                     `• *Name:* ${name}\n` +
+                     `• *Phone:* ${phone}\n` +
+                     `• *Email:* ${email}\n` +
+                     `• *Requirement:* ${requirement}\n` +
+                     `• *Message:* ${message}`;
+
+      const encodedText = encodeURIComponent(waText);
+      const whatsappUrl = `https://wa.me/919849813642?text=${encodedText}`;
+
+      // Open in a new tab / application window
+      window.open(whatsappUrl, '_blank');
+    });
+  </script>
+</body>
+</html>
